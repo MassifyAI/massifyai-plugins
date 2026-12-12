@@ -1,0 +1,3 @@
+interface:
+  display_name: "MassifyAI Liaison"
+  short_description: "Message teammates’ coding sessions through MassifyAI"

@@ -1,0 +1,24 @@
+{
+  "name": "massifyai",
+  "version": "0.9.0",
+  "description": "MassifyAI, as a Codex plugin: Session Records and Liaison hooks, the front-door MCP server, the session-capture skill, and a skill that, when you start real work, sends a one-line summary of the task to the Skill Center to find a team skill to follow (the agent is told to keep names and secrets out of it; nothing enforces that). And a skill that, when you ask, mines your past coding-agent sessions on this machine for skills you can keep; nothing leaves the machine until you say upload.",
+  "author": {
+    "name": "MassifyAI"
+  },
+  "homepage": "https://console.massifyai.com",
+  "keywords": [
+    "massifyai",
+    "mcp"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "MassifyAI",
+    "shortDescription": "Skill Center, connected systems and agent profiles from Codex.",
+    "developerName": "MassifyAI",
+    "category": "Productivity",
+    "logo": "./assets/massifyai-logo.svg",
+    "composerIcon": "./assets/massifyai-logo.svg"
+  },
+  "hooks": "./hooks/hooks.json"
+}

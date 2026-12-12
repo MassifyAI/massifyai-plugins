@@ -1,0 +1,20 @@
+{
+  "name": "massifyai",
+  "interface": {
+    "displayName": "MassifyAI"
+  },
+  "plugins": [
+    {
+      "name": "massifyai",
+      "source": {
+        "source": "local",
+        "path": "./plugins/massifyai-codex"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

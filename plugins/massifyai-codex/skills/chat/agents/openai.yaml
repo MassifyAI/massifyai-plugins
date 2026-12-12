@@ -1,0 +1,3 @@
+interface:
+  display_name: "MassifyAI Chat"
+  short_description: "Talk to one of your MassifyAI cloud agents"

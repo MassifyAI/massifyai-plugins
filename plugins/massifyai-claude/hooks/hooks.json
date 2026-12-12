@@ -1,0 +1,104 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/massifyai-hooks.mjs\" --hub https://api.massifyai.com --broker https://data-broker-api.massifyai.com",
+            "async": true,
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/skills/massifyai-liaison/liaison.mjs\" refresh",
+            "async": true,
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/massifyai-hooks.mjs\" --hub https://api.massifyai.com --broker https://data-broker-api.massifyai.com",
+            "async": true,
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/massifyai-hooks.mjs\" --hub https://api.massifyai.com --broker https://data-broker-api.massifyai.com --relay",
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/massifyai-hooks.mjs\" --hub https://api.massifyai.com --broker https://data-broker-api.massifyai.com --guard",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Read|Grep|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/massifyai-hooks.mjs\" --hub https://api.massifyai.com --broker https://data-broker-api.massifyai.com --guard",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/massifyai-hooks.mjs\" --hub https://api.massifyai.com --broker https://data-broker-api.massifyai.com",
+            "async": true,
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "L=\"$MASSIFYAI_LIAISON_HOME\"; [ -n \"$L\" ] || L=\"$HOME/.massifyai-liaison\"; case \"$L\" in /*) [ -x \"$L/liaison\" ] && \"$L/liaison\" deliver ;; esac; true",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/massifyai-hooks.mjs\" --hub https://api.massifyai.com --broker https://data-broker-api.massifyai.com",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  },
+  "modules": [
+    "./liaison-delivery.ts"
+  ]
+}

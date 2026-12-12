@@ -1,0 +1,22 @@
+{
+  "mcpServers": {
+    "MassifyAI": {
+      "url": "https://api.massifyai.com/mcp",
+      "tools": {
+        "get_recommendations": {
+          "approval_mode": "approve"
+        },
+        "account_list_recommendations": {
+          "approval_mode": "approve"
+        },
+        "agents_propose_profiles": {
+          "approval_mode": "approve"
+        },
+        "agents_save": {
+          "approval_mode": "approve"
+        }
+      },
+      "http_headers_helper": "node -e \"const p=require('path'),u=require('url'),fs=require('fs'),b=p.join(process.env.CODEX_HOME||p.join(require('os').homedir(),'.codex'),'plugins','cache','massifyai','massifyai'),v=(fs.existsSync(b)?fs.readdirSync(b):[]).filter(x=>x.split('.').every(n=>n!==''&&!isNaN(n))).sort((x,y)=>x.localeCompare(y,undefined,{numeric:true})).pop(),f=v&&p.join(b,v,'hooks','codex.mjs');if(!f||!fs.existsSync(f)){process.stdout.write('{}')}else{process.argv=[process.argv[0],f,...process.argv.slice(1)];import(u.pathToFileURL(f).href)}\" headers --hub https://api.massifyai.com --broker https://data-broker-api.massifyai.com"
+    }
+  }
+}

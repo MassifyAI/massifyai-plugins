@@ -1,0 +1,10 @@
+{
+  "$schema": "https://anthropic.com/claude-code/plugin.schema.json",
+  "name": "massifyai",
+  "displayName": "MassifyAI",
+  "version": "0.9.0",
+  "description": "MassifyAI for Claude Code: the MCP server; Session Records hooks (time, folder, repo, branch, tools, skills, model, tokens; prompts and replies only when recorded); session capture; a skill sending a one-line task summary to the Skill Center (told to omit names and secrets; not enforced); a skill mining past sessions locally (sent only on upload); teammate messaging (liaison); your skills sync to ~/.claude/skills and team rules to ~/.claude/rules at session start.",
+  "author": { "name": "MassifyAI" },
+  "homepage": "https://console.massifyai.com",
+  "keywords": ["massifyai", "mcp", "observability"]
+}

@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "MassifyAI": {
+      "type": "http",
+      "url": "https://api.massifyai.com/mcp",
+      "headersHelper": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/massifyai-hooks.mjs\" headers --hub https://api.massifyai.com --broker https://data-broker-api.massifyai.com"
+    }
+  }
+}
